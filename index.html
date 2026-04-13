@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nice Dent – Premium Dental Equipment | Meerut</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1628;--blue:#1a4db3;--blue-mid:#2563eb;--blue-light:#dbeafe;--blue-pale:#eff6ff;--accent:#0ea5e9;--white:#fff;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;--gray-400:#94a3b8;--gray-600:#475569;--gray-800:#1e293b;--text:#0f172a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--gray-200);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo img{height:42px;width:42px;border-radius:50%;object-fit:cover}
+.nav-logo-text{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--navy)}
+.nav-logo-text span{color:var(--blue-mid)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.875rem;font-weight:500;color:var(--gray-600);text-decoration:none;transition:color .2s;cursor:pointer}
+.nav-links a:hover{color:var(--blue-mid)}
+.nav-cta{background:var(--blue-mid);color:var(--white);padding:.5rem 1.25rem;border-radius:6px;font-size:.875rem;font-weight:500;text-decoration:none;transition:background .2s;cursor:pointer;border:none}
+.nav-cta:hover{background:var(--blue)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{width:24px;height:2px;background:var(--navy);border-radius:2px;transition:.3s}
+section{display:none}
+section.active{display:block}
+.section-wrap{max-width:1200px;margin:0 auto;padding:80px 2rem}
+.section-tag{display:inline-block;background:var(--blue-pale);color:var(--blue-mid);font-size:.78rem;font-weight:500;padding:4px 12px;border-radius:20px;margin-bottom:.75rem;letter-spacing:.5px;text-transform:uppercase}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:1rem}
+.section-sub{font-size:1rem;color:var(--gray-600);line-height:1.7;max-width:600px}
+.btn-primary{background:var(--blue-mid);color:var(--white);padding:.75rem 1.75rem;border-radius:8px;font-weight:500;font-size:.95rem;text-decoration:none;cursor:pointer;border:none;transition:transform .2s,box-shadow .2s;display:inline-block}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,99,235,.3)}
+.btn-outline-dark{background:transparent;color:var(--white);padding:.75rem 1.75rem;border-radius:8px;font-weight:500;font-size:.95rem;text-decoration:none;cursor:pointer;border:1.5px solid rgba(255,255,255,.4);transition:background .2s;display:inline-block}
+.btn-outline-dark:hover{background:rgba(255,255,255,.1)}
+
+/* HERO */
+.hero-wrap{min-height:100vh;background:linear-gradient(135deg,#0a1628 0%,#1e3a6e 55%,#1a4db3 100%);display:flex;align-items:center;padding:100px 2rem 60px;position:relative;overflow:hidden}
+.hero-blob1{position:absolute;top:-100px;right:-100px;width:500px;height:500px;border-radius:50%;background:rgba(37,99,235,.15);pointer-events:none}
+.hero-blob2{position:absolute;bottom:-80px;left:-80px;width:350px;height:350px;border-radius:50%;background:rgba(14,165,233,.1);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1200px;margin:0 auto;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#93c5fd;font-size:.8rem;font-weight:500;padding:6px 14px;border-radius:20px;margin-bottom:1.5rem}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:#4ade80}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:700;color:var(--white);line-height:1.15;margin-bottom:1.25rem}
+.hero-title em{color:#93c5fd;font-style:normal}
+.hero-desc{font-size:1rem;color:#cbd5e1;line-height:1.7;margin-bottom:2rem;font-weight:300}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-stats{display:flex;gap:2rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.12)}
+.hero-stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--white)}
+.hero-stat-label{font-size:.8rem;color:#94a3b8;margin-top:2px}
+.hero-img-stack{position:relative}
+.hero-main-img{width:100%;border-radius:16px;object-fit:cover;max-height:380px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.hero-logo-badge{position:absolute;bottom:-16px;right:-16px;background:var(--white);border-radius:12px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.hero-logo-badge img{width:64px;height:64px;object-fit:contain}
+
+/* WHY US */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2.5rem}
+.why-card{padding:1.5rem;border:1px solid var(--gray-200);border-radius:14px;transition:box-shadow .3s}
+.why-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.why-icon{font-size:2rem;margin-bottom:.75rem}
+.why-card h3{font-size:.95rem;font-weight:500;color:var(--navy);margin-bottom:.4rem}
+.why-card p{font-size:.85rem;color:var(--gray-600);line-height:1.6}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-imgs{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.about-imgs img{width:100%;border-radius:12px;object-fit:cover;height:200px}
+.about-imgs img:first-child{grid-column:1/-1;height:240px}
+.about-points{list-style:none;margin-top:1.5rem;display:flex;flex-direction:column;gap:.75rem}
+.about-points li{display:flex;align-items:flex-start;gap:12px;font-size:.95rem;color:var(--gray-600);line-height:1.6}
+.about-points li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:var(--blue-mid);color:white;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.stat-box{background:var(--blue-pale);border-radius:10px;padding:1rem;text-align:center}
+.stat-box-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--blue-mid)}
+.stat-box-label{font-size:.78rem;color:var(--gray-600);margin-top:2px}
+
+/* PRODUCTS */
+.products-tabs{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.prod-tab{padding:.5rem 1.25rem;border-radius:20px;border:1px solid var(--gray-200);font-size:.875rem;font-weight:500;cursor:pointer;background:var(--white);color:var(--gray-600);transition:all .2s}
+.prod-tab.active{background:var(--blue-mid);color:var(--white);border-color:var(--blue-mid)}
+.prod-section{display:none}
+.prod-section.active{display:block}
+.chairs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.chair-card{border:1px solid var(--gray-200);border-radius:16px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.chair-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.1)}
+.chair-img{height:220px;overflow:hidden;background:var(--gray-50);display:flex;align-items:center;justify-content:center}
+.chair-img img{width:100%;height:100%;object-fit:cover}
+.chair-img-icon{font-size:4rem}
+.chair-body{padding:1.25rem}
+.chair-tag{font-size:.72rem;font-weight:500;text-transform:uppercase;letter-spacing:.5px;color:var(--blue-mid);background:var(--blue-pale);padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:.6rem}
+.chair-body h3{font-size:1rem;font-weight:500;color:var(--navy);margin-bottom:.4rem}
+.chair-body p{font-size:.85rem;color:var(--gray-600);line-height:1.6;margin-bottom:1rem}
+.chair-specs{list-style:none;display:flex;flex-direction:column;gap:.3rem;margin-bottom:1rem}
+.chair-specs li{font-size:.8rem;color:var(--gray-600);display:flex;align-items:center;gap:6px}
+.chair-specs li::before{content:"·";color:var(--blue-mid);font-weight:700}
+.chair-enquire{font-size:.85rem;font-weight:500;color:var(--blue-mid);cursor:pointer;display:flex;align-items:center;gap:4px;background:none;border:none;padding:0;transition:gap .2s}
+.chair-enquire:hover{gap:8px}
+.other-products-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.other-card{border:1px solid var(--gray-200);border-radius:16px;padding:1.5rem;transition:box-shadow .3s}
+.other-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.other-card-icon{font-size:2.5rem;margin-bottom:1rem}
+.other-card h3{font-size:1rem;font-weight:500;color:var(--navy);margin-bottom:.5rem}
+.other-card p{font-size:.85rem;color:var(--gray-600);line-height:1.6;margin-bottom:1rem}
+.spec-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-bottom:1rem}
+.spec-table tr{border-bottom:1px solid var(--gray-100)}
+.spec-table td:first-child{color:var(--gray-400);padding:5px 0;width:45%}
+.spec-table td:last-child{font-weight:500;color:var(--navy);padding:5px 0}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem}
+.gallery-item{border-radius:12px;overflow:hidden;position:relative;cursor:pointer}
+.gallery-item img{width:100%;height:220px;object-fit:cover;display:block;transition:transform .4s}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-overlay{position:absolute;inset:0;background:rgba(26,77,179,.65);display:flex;align-items:center;justify-content:center;opacity:0;transition:.3s;color:white;font-size:.9rem;font-weight:500}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-label{position:absolute;bottom:0;left:0;right:0;background:rgba(255,255,255,.92);padding:8px 12px;font-size:.8rem;font-weight:500;color:var(--navy)}
+
+/* TESTIMONIALS */
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.testimonial-card{border:1px solid var(--gray-200);border-radius:16px;padding:1.5rem;transition:box-shadow .3s}
+.testimonial-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.quote-mark{font-family:'Playfair Display',serif;font-size:4rem;color:var(--blue-light);line-height:.5;margin-bottom:1rem;display:block}
+.testimonial-card p{font-size:.9rem;color:var(--gray-600);line-height:1.7;margin-bottom:1.25rem}
+.testimonial-author{display:flex;align-items:center;gap:10px}
+.author-avatar{width:40px;height:40px;border-radius:50%;background:var(--blue-mid);color:white;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:500}
+.author-name{font-size:.9rem;font-weight:500;color:var(--navy)}
+.author-loc{font-size:.78rem;color:var(--gray-400)}
+.stars{color:#f59e0b;font-size:.85rem;margin-bottom:.75rem}
+.trust-bar{background:linear-gradient(135deg,var(--navy),#1a4db3);border-radius:16px;padding:2.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;text-align:center;margin-top:3rem}
+.trust-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:white}
+.trust-label{font-size:.8rem;color:#93c5fd;margin-top:4px}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start;margin-top:3rem}
+.contact-info-item{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.5rem}
+.contact-ico{width:44px;height:44px;border-radius:10px;background:var(--blue-pale);color:var(--blue-mid);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.contact-info-item h4{font-size:.85rem;font-weight:500;color:var(--navy);margin-bottom:2px}
+.contact-info-item p{font-size:.9rem;color:var(--gray-600)}
+.contact-form{background:var(--white);border-radius:16px;padding:2rem;border:1px solid var(--gray-200)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;font-size:.85rem;font-weight:500;color:var(--navy);margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:.625rem .875rem;border:1px solid var(--gray-200);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--text);background:var(--white);transition:border-color .2s;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue-mid)}
+.form-group textarea{resize:vertical;min-height:100px}
+.submit-btn{width:100%;padding:.875rem;background:var(--blue-mid);color:white;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;cursor:pointer;transition:background .2s,transform .2s}
+.submit-btn:hover{background:var(--blue);transform:translateY(-1px)}
+.success-msg{display:none;text-align:center;padding:1rem;background:#d1fae5;color:#065f46;border-radius:8px;font-weight:500;margin-top:1rem}
+.whatsapp-float{position:fixed;bottom:24px;right:24px;z-index:200;width:54px;height:54px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,.4);cursor:pointer;text-decoration:none;font-size:1.5rem;transition:transform .2s}
+.whatsapp-float:hover{transform:scale(1.1)}
+footer{background:var(--navy);color:#94a3b8;padding:3rem 2rem 1.5rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;max-width:1200px;margin:0 auto}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:.75rem}
+.footer-logo img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.footer-logo-text{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:white}
+.footer-logo-text span{color:#60a5fa}
+.footer-desc{font-size:.875rem;line-height:1.7;margin-bottom:1.25rem}
+.footer-socials{display:flex;gap:10px}
+.social-btn{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.08);color:white;display:flex;align-items:center;justify-content:center;font-size:.85rem;text-decoration:none;transition:background .2s}
+.social-btn:hover{background:var(--blue-mid)}
+.footer-col h4{color:white;font-size:.9rem;font-weight:500;margin-bottom:1rem}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:.5rem}
+.footer-col ul li a{font-size:.85rem;color:#94a3b8;text-decoration:none;transition:color .2s;cursor:pointer}
+.footer-col ul li a:hover{color:white}
+.footer-bottom{max-width:1200px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;font-size:.8rem}
+@media(max-width:900px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;background:white;border-bottom:1px solid var(--gray-200);padding:1rem 2rem;z-index:99}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:block;padding:.75rem 0;font-size:.95rem;color:var(--gray-600);text-decoration:none;border-bottom:1px solid var(--gray-100)}
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-img-stack{display:none}
+  .chairs-grid,.why-grid{grid-template-columns:1fr}
+  .testimonials-grid{grid-template-columns:1fr}
+  .trust-bar{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:.5rem;text-align:center}
+  .form-row{grid-template-columns:1fr}
+  .other-products-grid{grid-template-columns:1fr}
+}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(0,0,0,.25);cursor:pointer;transition:background .2s}.dot-active{background:var(--blue-mid)}</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <img src="images/img_001.png" alt="Nice Dent Logo">
+    <span class="nav-logo-text">Nice<span>Dent</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')">Home</a></li>
+    <li><a onclick="showPage('about')">About Us</a></li>
+    <li><a onclick="showPage('products')">Products</a></li>
+    <li><a onclick="showPage('gallery')">Gallery</a></li>
+    <li><a onclick="showPage('testimonials')">Testimonials</a></li>
+    <li><a onclick="showPage('contact')">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('contact')">Get a Quote</button>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home');toggleMenu()">Home</a>
+  <a onclick="showPage('about');toggleMenu()">About Us</a>
+  <a onclick="showPage('products');toggleMenu()">Products</a>
+  <a onclick="showPage('gallery');toggleMenu()">Gallery</a>
+  <a onclick="showPage('testimonials');toggleMenu()">Testimonials</a>
+  <a onclick="showPage('contact');toggleMenu()">Contact</a>
+</div>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero-wrap">
+    <div class="hero-blob1"></div>
+    <div class="hero-blob2"></div>
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge"><span class="hero-badge-dot"></span>20 Years of Excellence in Dental Equipment</div>
+        <h1 class="hero-title">Premium Dental Equipment at <em>Affordable</em> Prices</h1>
+        <p class="hero-desc">We refurbish and supply top-quality dental chairs and equipment — fully rebuilt with all-new parts — giving your clinic the best without breaking the budget. Trusted by 2000+ doctors across India.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('products')">Explore Products</button>
+          <button class="btn-outline-dark" onclick="showPage('contact')">Get a Free Quote</button>
+        </div>
+        <div class="hero-stats">
+          <div><div class="hero-stat-num">2000+</div><div class="hero-stat-label">Satisfied Doctors</div></div>
+          <div><div class="hero-stat-num">20 Yrs</div><div class="hero-stat-label">Industry Experience</div></div>
+          <div><div class="hero-stat-num">100%</div><div class="hero-stat-label">New Components</div></div>
+        </div>
+      </div>
+      <div class="hero-img-stack">
+        <img src="images/img_002.jpg" alt="Refurbished Dental Chair by Nice Dent" class="hero-main-img">
+        <div class="hero-logo-badge">
+          <img src="images/img_001.png" alt="Nice Dent">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--white);padding:4rem 2rem">
+    <div style="max-width:1200px;margin:0 auto;text-align:center">
+      <div class="section-tag">Why Choose Nice Dent</div>
+      <h2 class="section-title" style="margin:0 auto .75rem">Trusted by 2000+ Dental Professionals</h2>
+      <p class="section-sub" style="margin:0 auto 2.5rem;text-align:center">Two decades of expertise, rigorous quality standards, and prices that make premium equipment accessible to every clinic.</p>
+      <div class="why-grid">
+        <div class="why-card"><div class="why-icon">🔧</div><h3>A to Z Refurbishment</h3><p>Every unit rebuilt from scratch using 100% brand-new components — nothing reused or patched up.</p></div>
+        <div class="why-card"><div class="why-icon">💎</div><h3>Top-Notch Quality</h3><p>Each chair is inspected and tested to meet modern clinical standards before it leaves our workshop.</p></div>
+        <div class="why-card"><div class="why-icon">💸</div><h3>Affordable Pricing</h3><p>Get performance equal to new equipment at 40–60% lower cost — without compromising on quality.</p></div>
+        <div class="why-card"><div class="why-icon">🤝</div><h3>After-Sales Support</h3><p>Dedicated support long after purchase. We also buy your old equipment at fair market prices.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div style="background:var(--gray-50)">
+    <div class="section-wrap">
+      <div class="about-grid">
+        <div class="about-imgs">
+          <img src="images/img_003.jpg" alt="Dental Chair Workshop">
+          <img src="images/img_002.jpg" alt="Refurbished Dental Chair" style="object-position:top">
+          <img src="images/img_004.jpg" alt="Dental Equipment">
+        </div>
+        <div>
+          <div class="section-tag">About Nice Dent</div>
+          <h2 class="section-title">20 Years Delivering Quality Dental Equipment</h2>
+          <p style="font-size:.95rem;color:var(--gray-600);line-height:1.7;margin-bottom:1rem">Nice Dent has been a trusted name in the dental equipment industry for over two decades. Based in Meerut, we specialise in buying, fully refurbishing, and selling dental chairs and equipment across India.</p>
+          <p style="font-size:.95rem;color:var(--gray-600);line-height:1.7;margin-bottom:1rem">Our refurbishment process is thorough — every unit is stripped down and rebuilt with all-new parts from A to Z. Upholstery, hydraulics, motors, lighting, spittoon, instrument trays — everything is replaced new, so you get a chair that looks and performs like brand new, at a fraction of the cost.</p>
+          <ul class="about-points">
+            <li>20+ years of experience exclusively in dental equipment</li>
+            <li>2000+ satisfied dental professionals across India</li>
+            <li>All equipment rebuilt with 100% new components</li>
+            <li>We buy old dental equipment at fair market prices</li>
+            <li>Prompt delivery and professional installation support</li>
+          </ul>
+          <div class="stat-row">
+            <div class="stat-box"><div class="stat-box-num">2000+</div><div class="stat-box-label">Happy Doctors</div></div>
+            <div class="stat-box"><div class="stat-box-num">20 Yrs</div><div class="stat-box-label">Experience</div></div>
+            <div class="stat-box"><div class="stat-box-num">100%</div><div class="stat-box-label">New Parts</div></div>
+          </div>
+          <button class="btn-primary" style="margin-top:2rem" onclick="showPage('contact')">Talk to Us</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div style="background:var(--white)">
+    <div class="section-wrap">
+      <div class="section-tag">Our Products</div>
+      <h2 class="section-title">What We Offer</h2>
+      <p class="section-sub">From refurbished dental chairs to compressors and X-ray units — everything your clinic needs, at the right price.</p>
+
+      <div class="products-tabs" style="margin-top:2rem">
+        <button class="prod-tab active" onclick="switchTab(event,'tab-chairs')">🪑 Dental Chairs</button>
+        <button class="prod-tab" onclick="switchTab(event,'tab-compressors')">⚙️ Air Compressors</button>
+        <button class="prod-tab" onclick="switchTab(event,'tab-xray')">📡 X-Ray Units</button>
+        <button class="prod-tab" onclick="switchTab(event,'tab-buy')">♻️ We Buy Equipment</button>
+      </div>
+
+      <!-- CHAIRS TAB -->
+      <div class="prod-section active" id="tab-chairs">
+        <div class="chairs-grid">
+          <!-- Hydraulic -->
+          <div class="chair-card">
+            <div class="chair-img" style="padding:0;height:220px"><div class="slideshow" id="hyd-ss" style="position:relative;background:#f8fafc;height:220px;overflow:hidden"><img src="images/img_005.jpg" class="slide" style="display:block;width:100%;height:220px;object-fit:contain;padding:8px;box-sizing:border-box"><img src="images/img_006.jpg" class="slide" style="display:none;width:100%;height:220px;object-fit:contain;padding:8px;box-sizing:border-box"><img src="images/img_007.jpg" class="slide" style="display:none;width:100%;height:220px;object-fit:contain;padding:8px;box-sizing:border-box"><button onclick="changeSlide('hyd',-1)" style="position:absolute;left:6px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);border:0.5px solid #e2e8f0;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:16px;line-height:1;z-index:2">&#8249;</button><button onclick="changeSlide('hyd',1)" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);border:0.5px solid #e2e8f0;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:16px;line-height:1;z-index:2">&#8250;</button><div style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:4px"><span class="dot hyd-dot dot-active" onclick="goSlide('hyd',0)"></span><span class="dot hyd-dot " onclick="goSlide('hyd',1)"></span><span class="dot hyd-dot " onclick="goSlide('hyd',2)"></span></div></div></div>
+            <div class="chair-body">
+              <span class="chair-tag">Most Popular</span>
+              <h3>Hydraulic Dental Chair</h3>
+              <p>The most widely used dental chair in India. Operates on fluid pressure using pumps and valves for smooth, powerful, and quiet positioning. Ideal for general dental clinics.</p>
+              <ul class="chair-specs">
+                <li>Smooth, quiet movement — no mechanical noise</li>
+                <li>Handles heavier patient loads with consistent force</li>
+                <li>Simple lever and button controls</li>
+                <li>Fewer electronic parts — lower maintenance</li>
+                <li>Durable and proven in high-volume clinics</li>
+              </ul>
+              <button class="chair-enquire" onclick="showPage('contact')">Enquire Now →</button>
+            </div>
+          </div>
+          <!-- Semi Auto -->
+          <div class="chair-card">
+            <div class="chair-img" style="padding:0;height:220px"><div class="slideshow" id="semi-ss" style="position:relative;background:#f8fafc;height:220px;overflow:hidden"><img src="images/img_008.jpg" class="slide" style="display:block;width:100%;height:220px;object-fit:contain;padding:8px;box-sizing:border-box"><img src="images/img_009.jpg" class="slide" style="display:none;width:100%;height:220px;object-fit:contain;padding:8px;box-sizing:border-box"><img src="images/img_010.jpg" class="slide" style="display:none;width:100%;height:220px;object-fit:contain;padding:8px;box-sizing:border-box"><img src="images/img_011.jpg" class="slide" style="display:none;width:100%;height:220px;object-fit:contain;padding:8px;box-sizing:border-box"><button onclick="changeSlide('semi',-1)" style="position:absolute;left:6px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);border:0.5px solid #e2e8f0;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:16px;line-height:1;z-index:2">&#8249;</button><button onclick="changeSlide('semi',1)" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);border:0.5px solid #e2e8f0;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:16px;line-height:1;z-index:2">&#8250;</button><div style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:4px"><span class="dot semi-dot dot-active" onclick="goSlide('semi',0)"></span><span class="dot semi-dot " onclick="goSlide('semi',1)"></span><span class="dot semi-dot " onclick="goSlide('semi',2)"></span><span class="dot semi-dot " onclick="goSlide('semi',3)"></span></div></div></div>
+            <div class="chair-body">
+              <span class="chair-tag">Value Pick</span>
+              <h3>Semi-Automatic Dental Chair</h3>
+              <p>A hybrid design combining manual and motorised controls. Offers the reliability of a hydraulic base with basic electric assist for backrest and headrest adjustments.</p>
+              <ul class="chair-specs">
+                <li>Manual hydraulic base with electric backrest</li>
+                <li>More positioning flexibility than pure hydraulic</li>
+                <li>Cost-effective upgrade for growing clinics</li>
+                <li>Easy to operate and service</li>
+                <li>Compatible with standard dental accessories</li>
+              </ul>
+              <button class="chair-enquire" onclick="showPage('contact')">Enquire Now →</button>
+            </div>
+          </div>
+          <!-- Fully Electric -->
+          <div class="chair-card">
+            <div class="chair-img" style="padding:0;height:220px"><div class="slideshow" id="elec-ss" style="position:relative;background:#f8fafc;height:220px;overflow:hidden"><img src="images/img_012.jpg" class="slide" style="display:block;width:100%;height:220px;object-fit:contain;padding:8px;box-sizing:border-box"><img src="images/img_013.jpg" class="slide" style="display:none;width:100%;height:220px;object-fit:contain;padding:8px;box-sizing:border-box"><img src="images/img_014.jpg" class="slide" style="display:none;width:100%;height:220px;object-fit:contain;padding:8px;box-sizing:border-box"><img src="images/img_015.jpg" class="slide" style="display:none;width:100%;height:220px;object-fit:contain;padding:8px;box-sizing:border-box"><button onclick="changeSlide('elec',-1)" style="position:absolute;left:6px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);border:0.5px solid #e2e8f0;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:16px;line-height:1;z-index:2">&#8249;</button><button onclick="changeSlide('elec',1)" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);border:0.5px solid #e2e8f0;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:16px;line-height:1;z-index:2">&#8250;</button><div style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:4px"><span class="dot elec-dot dot-active" onclick="goSlide('elec',0)"></span><span class="dot elec-dot " onclick="goSlide('elec',1)"></span><span class="dot elec-dot " onclick="goSlide('elec',2)"></span><span class="dot elec-dot " onclick="goSlide('elec',3)"></span></div></div></div>
+            <div class="chair-body">
+              <span class="chair-tag">Premium</span>
+              <h3>Fully Electrical Dental Chair</h3>
+              <p>Motor-driven precision positioning with programmable memory settings. Ideal for specialty clinics requiring exact, repeatable chair positions and advanced patient comfort.</p>
+              <ul class="chair-specs">
+                <li>Motorised height, tilt and backrest — millimetre precision</li>
+                <li>Programmable presets (check, treatment, rinse positions)</li>
+                <li>Smooth and controlled movement via electronic actuators</li>
+                <li>Advanced ergonomic design for long procedures</li>
+                <li>Compatible with digital dental systems and sensors</li>
+              </ul>
+              <button class="chair-enquire" onclick="showPage('contact')">Enquire Now →</button>
+            </div>
+          </div>
+        </div>
+        <div style="background:var(--blue-pale);border-radius:14px;padding:1.5rem;margin-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+          <div>
+            <p style="font-weight:500;color:var(--navy);margin-bottom:.2rem">All chairs fully refurbished with 100% new parts — A to Z</p>
+            <p style="font-size:.85rem;color:var(--gray-600)">New upholstery, hydraulics, motors, light, spittoon, instrument tray and accessories included.</p>
+          </div>
+          <button class="btn-primary" onclick="showPage('contact')">Get a Quote</button>
+        </div>
+      </div>
+
+      <!-- COMPRESSORS TAB -->
+      <div class="prod-section" id="tab-compressors">
+        <div class="other-products-grid">
+          <div class="other-card">
+            <div class="other-card-icon">🔵</div>
+            <span class="chair-tag">Single Chair Clinic</span>
+            <h3>0.75 HP Dental Air Compressor</h3>
+            <p>A compact, oil-free dental air compressor ideal for single-chair clinics. Delivers clean, contaminant-free air with ultra-quiet operation — perfect for a calm patient environment. Features a powder-coated MS tank with built-in air intake filter to prevent dust contamination.</p>
+            <table class="spec-table">
+              <tr><td>Power</td><td>0.75 HP</td></tr>
+              <tr><td>Tank Capacity</td><td>30 Litres</td></tr>
+              <tr><td>Type</td><td>Oil-Free (Monobloc)</td></tr>
+              <tr><td>Noise Level</td><td>45–50 dB (Ultra Quiet)</td></tr>
+              <tr><td>Suitable For</td><td>1 Dental Chair</td></tr>
+              <tr><td>Voltage</td><td>220V / 50Hz</td></tr>
+            </table>
+            <button class="chair-enquire" onclick="showPage('contact')">Enquire Now →</button>
+          </div>
+          <div class="other-card">
+            <div class="other-card-icon">🟢</div>
+            <span class="chair-tag">Multi-Chair Clinic</span>
+            <h3>1 HP Dental Air Compressor</h3>
+            <p>A more powerful oil-free compressor for clinics running two dental chairs simultaneously. Provides consistent, high-pressure air supply throughout the day with a larger tank for sustained operation and fewer on/off cycles, extending motor life.</p>
+            <table class="spec-table">
+              <tr><td>Power</td><td>1 HP</td></tr>
+              <tr><td>Tank Capacity</td><td>45 Litres</td></tr>
+              <tr><td>Type</td><td>Oil-Free</td></tr>
+              <tr><td>Noise Level</td><td>55–60 dB</td></tr>
+              <tr><td>Suitable For</td><td>2 Dental Chairs</td></tr>
+              <tr><td>Voltage</td><td>220V / 50Hz</td></tr>
+            </table>
+            <button class="chair-enquire" onclick="showPage('contact')">Enquire Now →</button>
+          </div>
+        </div>
+        <div style="background:var(--blue-pale);border-radius:14px;padding:1.25rem;margin-top:1rem">
+          <p style="font-size:.85rem;color:var(--blue);font-weight:500">💡 Why oil-free?</p>
+          <p style="font-size:.85rem;color:var(--gray-600);margin-top:.25rem">Oil-free compressors ensure the air delivered to your dental unit is clean and contaminant-free — protecting your patients and extending the life of your handpieces and instruments.</p>
+        </div>
+      </div>
+
+      <!-- X-RAY TAB -->
+      <div class="prod-section" id="tab-xray">
+        <div class="other-products-grid">
+          <div class="other-card">
+            <div class="other-card-icon">📱</div>
+            <span class="chair-tag">Mobile & Flexible</span>
+            <h3>Portable (Handheld) Dental X-Ray</h3>
+            <p>A lightweight, battery-operated handheld X-ray unit that lets you take high-quality intraoral X-rays anywhere in the clinic — or in the field for mobile dental practices. Compatible with RVG digital sensors. AERB approved.</p>
+            <table class="spec-table">
+              <tr><td>Tube Voltage</td><td>60–70 kV</td></tr>
+              <tr><td>Tube Current</td><td>2–3 mA</td></tr>
+              <tr><td>Exposure Time</td><td>0.01–2.0 sec</td></tr>
+              <tr><td>Weight</td><td>~1.8–2.4 kg</td></tr>
+              <tr><td>Battery</td><td>Rechargeable (200+ shots/charge)</td></tr>
+              <tr><td>RVG Compatible</td><td>Yes</td></tr>
+            </table>
+            <button class="chair-enquire" onclick="showPage('contact')">Enquire Now →</button>
+          </div>
+          <div class="other-card">
+            <div class="other-card-icon">🏥</div>
+            <span class="chair-tag">Permanent Installation</span>
+            <h3>Wall Mount Dental X-Ray Unit</h3>
+            <p>A space-saving, wall-mounted X-ray unit with a flexible scissor arm for easy all-directional positioning. Ideal for permanent clinic setups. Delivers clear, high-resolution intraoral images with minimal radiation. Compatible with RVG sensors and digital imaging systems.</p>
+            <table class="spec-table">
+              <tr><td>Tube Voltage</td><td>65–70 kV</td></tr>
+              <tr><td>Tube Current</td><td>7–8 mA</td></tr>
+              <tr><td>Exposure Time</td><td>0.01–3.0 sec (digital/IOPA)</td></tr>
+              <tr><td>Arm Type</td><td>Scissor / Extension Arm</td></tr>
+              <tr><td>RVG Compatible</td><td>Yes</td></tr>
+              <tr><td>Power</td><td>220V / 50Hz</td></tr>
+            </table>
+            <button class="chair-enquire" onclick="showPage('contact')">Enquire Now →</button>
+          </div>
+        </div>
+        <div style="background:var(--blue-pale);border-radius:14px;padding:1.25rem;margin-top:1rem">
+          <p style="font-size:.85rem;color:var(--blue);font-weight:500">🔒 Safety first</p>
+          <p style="font-size:.85rem;color:var(--gray-600);margin-top:.25rem">All our X-ray units comply with radiation safety norms and are compatible with RVG sensors for low-dose digital imaging. Leakage radiation less than 0.25 mGy/h at 1 metre distance.</p>
+        </div>
+      </div>
+
+      <!-- BUY TAB -->
+      <div class="prod-section" id="tab-buy">
+        <div style="background:var(--gray-50);border-radius:16px;padding:2.5rem;text-align:center;max-width:700px;margin:0 auto">
+          <div style="font-size:3rem;margin-bottom:1rem">♻️</div>
+          <h3 style="font-family:Playfair Display,serif;font-size:1.6rem;font-weight:700;color:var(--navy);margin-bottom:.75rem">We Buy Your Old Dental Equipment</h3>
+          <p style="font-size:.95rem;color:var(--gray-600);line-height:1.7;margin-bottom:1.5rem">Upgrading your clinic? We purchase old and used dental chairs, compressors, X-ray units, and other dental equipment at fair market prices. Quick evaluation, no hassle, prompt payment.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem;text-align:left">
+            <div style="background:white;padding:1rem;border-radius:10px;border:1px solid var(--gray-200)">
+              <p style="font-weight:500;color:var(--navy);margin-bottom:.3rem">✓ Dental Chairs (all types)</p>
+              <p style="font-size:.82rem;color:var(--gray-600)">Hydraulic, semi-auto, electric</p>
+            </div>
+            <div style="background:white;padding:1rem;border-radius:10px;border:1px solid var(--gray-200)">
+              <p style="font-weight:500;color:var(--navy);margin-bottom:.3rem">✓ Air Compressors</p>
+              <p style="font-size:.82rem;color:var(--gray-600)">Any brand or capacity</p>
+            </div>
+            <div style="background:white;padding:1rem;border-radius:10px;border:1px solid var(--gray-200)">
+              <p style="font-weight:500;color:var(--navy);margin-bottom:.3rem">✓ X-Ray Units</p>
+              <p style="font-size:.82rem;color:var(--gray-600)">Portable or wall mounted</p>
+            </div>
+            <div style="background:white;padding:1rem;border-radius:10px;border:1px solid var(--gray-200)">
+              <p style="font-weight:500;color:var(--navy);margin-bottom:.3rem">✓ Other Equipment</p>
+              <p style="font-size:.82rem;color:var(--gray-600)">Autoclaves, scalers, instruments</p>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="showPage('contact')">Get a Quote for Your Equipment</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div style="background:var(--gray-50)">
+    <div class="section-wrap">
+      <div class="section-tag">Gallery</div>
+      <h2 class="section-title">Our Workshop & Refurbished Chairs</h2>
+      <p class="section-sub">Real photos from our workshop — the same chairs that reach clinics across India, fully rebuilt and ready to serve.</p>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="images/img_002.jpg" alt="Refurbished Dental Chair - Full View">
+          <div class="gallery-overlay">View Full Image</div>
+          <div class="gallery-label">Fully Refurbished Dental Chair</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/img_003.jpg" alt="Dental Chair Closeup">
+          <div class="gallery-overlay">View Full Image</div>
+          <div class="gallery-label">Chair with New Upholstery & Accessories</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/img_004.jpg" alt="Workshop View">
+          <div class="gallery-overlay">View Full Image</div>
+          <div class="gallery-label">Workshop — Chairs in Progress</div>
+        </div>
+        <div class="gallery-item" style="grid-column:1/-1">
+          <img src="images/img_001.png" alt="Nice Dent Products" style="height:320px;width:100%;object-fit:contain;background:white;border-radius:12px;padding:2rem">
+          <div class="gallery-label">Nice Dent — Full Product Range: Dental Chair, Air Compressor, X-Ray Unit, RVG Sensor, UV Chamber</div>
+        </div>
+      </div>
+      <p style="font-size:.82rem;color:var(--gray-400);text-align:center;margin-top:1.5rem">📸 Add more before/after photos to maximise trust and conversions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div style="background:var(--white)">
+    <div class="section-wrap">
+      <div class="section-tag">Testimonials</div>
+      <h2 class="section-title">What Doctors Say About Us</h2>
+      <p class="section-sub">Over 2000 dental professionals trust Nice Dent. Here's what some of them have to say.</p>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <span class="quote-mark">"</span>
+          <div class="stars">★★★★★</div>
+          <p>Bahut achha experience raha. Maine ek fully refurbished dental chair li — bilkul naye jaise. Quality mein koi compromise nahi, aur price bhi bahut reasonable thi. Nice Dent is the best in this business.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">DR</div>
+            <div><div class="author-name">Dr. Rakesh Sharma</div><div class="author-loc">Gurugram, Haryana</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <span class="quote-mark">"</span>
+          <div class="stars">★★★★★</div>
+          <p>I purchased a dental chair and air compressor from Nice Dent for my new clinic setup. Everything was delivered on time, installed properly, and the quality is top-notch. Highly recommend to all dentists!</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">PM</div>
+            <div><div class="author-name">Dr. Pooja Verma</div><div class="author-loc">Delhi NCR</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <span class="quote-mark">"</span>
+          <div class="stars">★★★★★</div>
+          <p>20 saal ka experience dikh-ta hai unke kaam mein. Maine apni purani chair bhi inhe bech di aur naya fully electrical chair liya. Pura process smooth raha. Genuine and trustworthy people.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AK</div>
+            <div><div class="author-name">Dr. Anil Jain</div><div class="author-loc">Ghaziabad, UP</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="trust-bar">
+        <div><div class="trust-num">2000+</div><div class="trust-label">Satisfied Doctors</div></div>
+        <div><div class="trust-num">20 Yrs</div><div class="trust-label">In the Industry</div></div>
+        <div><div class="trust-num">100%</div><div class="trust-label">New Components</div></div>
+        <div><div class="trust-num">PAN India</div><div class="trust-label">Delivery Available</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div style="background:var(--gray-50)">
+    <div class="section-wrap">
+      <div class="section-tag">Contact Us</div>
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-sub">Have a question or want a quote? We'd love to hear from you.</p>
+      <div class="contact-grid">
+        <div>
+          <div class="contact-info-item"><div class="contact-ico">📞</div><div><h4>Phone</h4><p>+91 93155 84580<br>+91 90503 31048</p></div></div>
+          <div class="contact-info-item"><div class="contact-ico">✉️</div><div><h4>Email</h4><p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="543d3a323b143a3d37317930313a207a373b39">[email&#160;protected]</a></p></div></div>
+          <div class="contact-info-item"><div class="contact-ico">📍</div><div><h4>Location</h4><p>Sector 37C, Gurugram,<br>Haryana – 122001</p></div></div>
+          <div class="contact-info-item"><div class="contact-ico">🌐</div><div><h4>Website</h4><p>www.nice-dent.com</p></div></div>
+          <div style="margin-top:1.5rem;padding:1.25rem;background:var(--blue-pale);border-radius:12px">
+            <p style="font-size:.85rem;color:var(--blue);font-weight:500;margin-bottom:.25rem">⏱ Quick Response</p>
+            <p style="font-size:.85rem;color:var(--gray-600)">We typically respond within a few hours on business days. You can also reach us on WhatsApp for faster response.</p>
+          </div>
+
+      <div style="margin-top:2.5rem">
+        <h3 style="font-size:.95rem;font-weight:500;color:var(--navy);margin-bottom:1rem">📍 Find Us on Google Maps</h3>
+        <div style="border-radius:12px;overflow:hidden;border:1px solid var(--gray-200)">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3508.6!2d76.993!3d28.434!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDI2JzAyLjQiTiA3NsKwNTknMzQuOCJF!5e0!3m2!1sen!2sin!4v1"
+            width="100%" height="260" style="border:0;display:block" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Nice Dent location - Sector 37C, Gurgaon">
+          </iframe>
+        </div>
+        <a href="https://maps.app.goo.gl/nicedent37c" target="_blank"
+           style="display:inline-flex;align-items:center;gap:6px;margin-top:.75rem;font-size:.85rem;color:var(--blue-mid);font-weight:500;text-decoration:none">
+          🗺️ Open in Google Maps →
+        </a>
+      </div>
+        </div>
+        <div class="contact-form">
+          <h3 style="font-size:1.05rem;font-weight:500;color:var(--navy);margin-bottom:1.5rem">Send Us a Message</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Your Name *</label><input type="text" placeholder="Dr. John Smith"></div>
+            <div class="form-group"><label>Phone Number *</label><input type="tel" placeholder="+91 93155 84580"></div>
+          </div>
+          <div class="form-group"><label>Email Address</label><input type="email" placeholder="Nicedent111@gmail.com"></div>
+          <div class="form-group">
+            <label>I am interested in</label>
+            <select>
+              <option value="">Select a product / service</option>
+              <option>Hydraulic Dental Chair</option>
+              <option>Semi-Automatic Dental Chair</option>
+              <option>Fully Electrical Dental Chair</option>
+              <option>0.75 HP Air Compressor (30L)</option>
+              <option>1 HP Air Compressor (45L)</option>
+              <option>Portable Handheld X-Ray</option>
+              <option>Wall Mount X-Ray Unit</option>
+              <option>Selling My Old Equipment</option>
+              <option>General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your requirement..."></textarea></div>
+          <button class="submit-btn" onclick="submitForm()">Send Message</button>
+          <div class="success-msg" id="successMsg">✅ Thank you! We will get back to you shortly.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a href="https://wa.me/919315584580" class="whatsapp-float" title="Chat on WhatsApp">💬</a>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">
+        <img src="images/img_001.png" alt="Nice Dent">
+        <span class="footer-logo-text">Nice<span>Dent</span></span>
+      </div>
+      <p class="footer-desc">India's trusted name for refurbished dental equipment. 20 years of quality, affordability, and service. Trusted by 2000+ dental professionals across India.</p>
+      <div class="footer-socials">
+        <a class="social-btn" href="#">f</a>
+        <a class="social-btn" href="#">in</a>
+        <a class="social-btn" href="#">📷</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('about')">About Us</a></li>
+        <li><a onclick="showPage('products')">Products</a></li>
+        <li><a onclick="showPage('gallery')">Gallery</a></li>
+        <li><a onclick="showPage('testimonials')">Testimonials</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a onclick="showPage('products')">Dental Chairs (All Types)</a></li>
+        <li><a onclick="showPage('products')">Air Compressors</a></li>
+        <li><a onclick="showPage('products')">X-Ray Units</a></li>
+        <li><a onclick="showPage('products')">Buy Old Equipment</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Nice Dent. All rights reserved.</span>
+    <span>www.nice-dent.com | Gurugram, Haryana</span>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+function showPage(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function submitForm(){document.getElementById('successMsg').style.display='block';setTimeout(()=>{document.getElementById('successMsg').style.display='none'},4000)}
+
+var slideIndexes = {};
+function changeSlide(prefix, dir) {
+  var ss = document.getElementById(prefix+'-ss');
+  var slides = ss.querySelectorAll('.slide');
+  var dots = document.querySelectorAll('.'+prefix+'-dot');
+  var cur = slideIndexes[prefix] || 0;
+  var next = (cur + dir + slides.length) % slides.length;
+  slides[cur].style.display = 'none';
+  slides[next].style.display = 'block';
+  if(dots[cur]) dots[cur].classList.remove('dot-active');
+  if(dots[next]) dots[next].classList.add('dot-active');
+  slideIndexes[prefix] = next;
+}
+function goSlide(prefix, idx) {
+  var ss = document.getElementById(prefix+'-ss');
+  var slides = ss.querySelectorAll('.slide');
+  var dots = document.querySelectorAll('.'+prefix+'-dot');
+  var cur = slideIndexes[prefix] || 0;
+  slides[cur].style.display = 'none';
+  slides[idx].style.display = 'block';
+  if(dots[cur]) dots[cur].classList.remove('dot-active');
+  if(dots[idx]) dots[idx].classList.add('dot-active');
+  slideIndexes[prefix] = idx;
+}
+
+function switchTab(e,tabId){
+  document.querySelectorAll('.prod-tab').forEach(t=>t.classList.remove('active'));
+  e.target.classList.add('active');
+  document.querySelectorAll('.prod-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+}
+</script>
+</body>
+</html>
